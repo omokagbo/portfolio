@@ -253,9 +253,23 @@ const roles = [
   },
 ];
 
-const projectMarkup = projects
-  .map(
-    (project) => `
+const personalApps = [
+  {
+    name: "Versal",
+    group: "personal",
+    category: "Faith-based Bible app",
+    description:
+      "A free, offline Bible app that suggests verses for how you feel, with a journal, sermon notes, prayers and daily reading. Available on the App Store, with Android coming to Google Play.",
+    stack: ["SwiftUI", "SwiftData", "CloudKit", "WidgetKit", "Core ML", "Kotlin"],
+    color: "green",
+    visual: "faith",
+    artLabel: "VERSAL / BIBLE",
+    href: "https://versal.emmanuelomokagbo.com/",
+    linkLabel: "Visit Versal",
+  },
+];
+
+const renderProject = (project) => `
   <article class="project-row project-row--${project.color}" data-group="${project.group}" data-reveal>
     <div class="project-art project-art--${project.visual}" aria-hidden="true">
       ${project.visual === "waveform" ? '<div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-caption">LIVE AUDIO</span>' : ""}
@@ -263,7 +277,7 @@ const projectMarkup = projects
       ${project.visual === "receipt" ? '<div class="receipt-window"><span class="receipt-brand">SWIFTMONEY</span><span class="receipt-rule"></span><span class="receipt-line"></span><span class="receipt-line receipt-line--short"></span><span class="receipt-rule"></span><span class="receipt-total"></span></div><span class="art-caption">SECURE FINANCE</span>' : ""}
       ${project.visual === "route" ? '<div class="route-window"><span class="route-pin route-pin--start"></span><span class="route-path"></span><span class="route-pin route-pin--end"></span></div><span class="art-caption">MOBILITY / IOS</span>' : ""}
       ${project.visual === "banking" ? '<div class="banking-window"><div class="banking-head"><span></span><i></i></div><div class="banking-balance"></div><div class="banking-subline"></div><div class="banking-actions"><i></i><i></i><i></i></div><div class="banking-row"></div><div class="banking-row banking-row--short"></div></div><span class="art-caption">ALAT / DIGITAL BANKING</span>' : ""}
-      ${project.visual === "faith" ? '<div class="faith-window"><span class="faith-emblem"></span><span class="faith-title"></span><span class="faith-line"></span><span class="faith-panel"></span></div><span class="art-caption">CHRIST FAITH TABERNACLE</span>' : ""}
+      ${project.visual === "faith" ? '<div class="faith-window"><span class="faith-emblem"></span><span class="faith-title"></span><span class="faith-line"></span><span class="faith-panel"></span></div><span class="art-caption">' + (project.artLabel ?? "CHRIST FAITH TABERNACLE") + '</span>' : ""}
     </div>
     <div class="project-copy">
       <p class="eyebrow">${project.category}</p>
@@ -275,9 +289,10 @@ const projectMarkup = projects
       ${project.href ? `<a class="text-link" href="${project.href}" target="_blank" rel="noreferrer">${project.linkLabel}<span aria-hidden="true"> ↗</span></a>` : ""}
     </div>
   </article>
-`,
-  )
-  .join("");
+`;
+
+const projectMarkup = projects.map(renderProject).join("");
+const personalMarkup = personalApps.map(renderProject).join("");
 
 const renderRole = (role) => `
   <article class="role-row" data-reveal>
@@ -301,6 +316,7 @@ document.querySelector("#app").innerHTML = `
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="#work">Selected work</a>
+      <a href="#apps">Personal apps</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <div class="theme-control">
@@ -356,6 +372,15 @@ document.querySelector("#app").innerHTML = `
         <button type="button" class="filter-btn" data-filter="community" aria-pressed="false">Community</button>
       </div>
       <div class="project-list">${projectMarkup}</div>
+    </section>
+
+    <section class="work-section page-shell section-space" id="apps" aria-labelledby="apps-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Personal apps</p>
+        <h2 id="apps-title">Apps I build on my own.</h2>
+        <p class="section-intro">Products I design, build and publish myself, outside of my day job.</p>
+      </div>
+      <div class="project-list">${personalMarkup}</div>
     </section>
 
     <section class="about-section section-space" id="about" aria-labelledby="about-title">
@@ -628,7 +653,7 @@ if (!reduceMotion) {
 
 /* Project filter: show one group at a time and keep row alternation tidy. */
 const filterButtons = document.querySelectorAll(".filter-btn");
-const projectRows = document.querySelectorAll(".project-row");
+const projectRows = document.querySelectorAll("#work .project-row");
 const applyFilter = (filter) => {
   let visibleIndex = 0;
   projectRows.forEach((row) => {
