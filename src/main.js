@@ -329,7 +329,7 @@ document.querySelector("#app").innerHTML = `
           <button class="theme-option" type="button" data-theme-choice="system" aria-pressed="false"><span class="theme-option-icon" aria-hidden="true">${monitorIcon}</span><span>System</span></button>
         </div>
       </div>
-      <a class="nav-contact" href="mailto:emmanuel.omokagbo@gmail.com">Get in touch</a>
+      <a class="nav-contact" href="mailto:hello@emmanuelomokagbo.com">Get in touch</a>
     </nav>
   </header>
 
@@ -341,7 +341,7 @@ document.querySelector("#app").innerHTML = `
         <p class="hero-intro">I'm Emmanuel, a mobile engineer and technical lead. I turn complex product ideas into dependable, human-feeling experiences for Apple platforms.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work</a>
-          <a class="button button-secondary" href="mailto:emmanuel.omokagbo@gmail.com">Email me</a>
+          <a class="button button-secondary" href="mailto:hello@emmanuelomokagbo.com">Email me</a>
         </div>
         <p class="hero-footnote">Swift, UIKit, SwiftUI and the systems that make them work.</p>
       </div>
@@ -434,7 +434,7 @@ document.querySelector("#app").innerHTML = `
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="page-shell contact-inner" data-reveal>
         <div><p class="eyebrow">Have a thoughtful product to build?</p><h2 id="contact-title">Let's make it work beautifully.</h2></div>
-        <a class="button button-light" href="mailto:emmanuel.omokagbo@gmail.com">emmanuel.omokagbo@gmail.com</a>
+        <a class="button button-light" href="mailto:hello@emmanuelomokagbo.com">hello@emmanuelomokagbo.com</a>
       </div>
       <div class="page-shell contact-links"><span>Emmanuel Omokagbo</span><div><a href="https://www.linkedin.com/in/emmanuel-omokagbo/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/omokagbo" target="_blank" rel="noreferrer">GitHub</a><a href="https://medium.com/@omokagbo" target="_blank" rel="noreferrer">Medium</a><a href="https://hashnode.com/@omokagbo" target="_blank" rel="noreferrer">Hashnode</a></div><span class="copyright">&copy; <span id="year"></span></span></div>
     </section>
